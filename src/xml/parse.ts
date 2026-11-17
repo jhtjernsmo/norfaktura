@@ -19,10 +19,20 @@ function xmlError(message: string, messageNo: string): NorfakturaError {
   return new NorfakturaError("MALFORMED_XML", message, messageNo);
 }
 
+const MAX_CODE_POINT = 0x10ffff;
+
+function decodeCharRef(whole: string, ref: string): string {
+  const hex = ref.startsWith("#x");
+  const digits = ref.slice(hex ? 2 : 1);
+  const valid = hex ? /^[0-9a-fA-F]+$/.test(digits) : /^\d+$/.test(digits);
+  const code = valid ? Number.parseInt(digits, hex ? 16 : 10) : Number.NaN;
+  if (!(code > 0 && code <= MAX_CODE_POINT)) throw xmlError(`Invalid character reference ${whole}.`, `Ugyldig tegnreferanse ${whole}.`);
+  return String.fromCodePoint(code);
+}
+
 function decodeEntities(text: string): string {
   return text.replace(/&([^;\s]{1,10});/g, (whole, ref: string) => {
-    if (ref.startsWith("#x")) return String.fromCodePoint(Number.parseInt(ref.slice(2), 16));
-    if (ref.startsWith("#")) return String.fromCodePoint(Number.parseInt(ref.slice(1), 10));
+    if (ref.startsWith("#")) return decodeCharRef(whole, ref);
     const named = NAMED_ENTITIES[ref];
     if (named === undefined) throw xmlError(`Unknown entity ${whole}.`, `Ukjent entitet ${whole}.`);
     return named;

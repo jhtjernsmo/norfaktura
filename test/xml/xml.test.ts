@@ -69,6 +69,8 @@ describe("parseXml", () => {
     expect(() => parseXml("")).toThrow(/root element/);
     expect(() => parseXml("<a></a><b/>")).toThrow(/after the root/);
     expect(() => parseXml("<a>&bogus;</a>")).toThrow(/entity/);
+    expect(() => parseXml("<a>&#xZZ;</a>")).toThrow(/character reference/);
+    expect(() => parseXml("<a>&#99999999;</a>")).toThrow(/character reference/);
     expect(() => parseXml("<a b=c></a>")).toThrow(/attribute/);
     expect(() => parseXml("<!DOCTYPE a><a/>")).toThrow(/DOCTYPE/);
     expect(() => parseXml("<a><!-- x</a>")).toThrow(/Unterminated/);
