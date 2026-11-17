@@ -25,6 +25,11 @@ jobs:
           node-version: 20
       - name: Smoke test built package on Node 20
         run: node scripts/smoke.mjs
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Smoke test built package on Deno
+        run: deno run --allow-read scripts/smoke.mjs
 
   golden:
     # Downloads the official Peppol BIS 3.0 validation artefacts (never committed) and
