@@ -1,0 +1,54 @@
+{
+  "name": "norfaktura",
+  "version": "0.1.0",
+  "description": "Norwegian invoicing toolkit: KID, account and organisation numbers, MVA (VAT) in øre, and EHF / Peppol BIS Billing 3.0 invoices. Zero dependencies.",
+  "license": "MIT",
+  "author": "Jonas Hollund Tjernsmo",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./elma": {
+      "types": "./dist/elma/index.d.ts",
+      "import": "./dist/elma/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "ehf",
+    "peppol",
+    "bis-billing-3",
+    "ubl",
+    "en16931",
+    "e-invoice",
+    "faktura",
+    "kid",
+    "mva",
+    "norway"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "bun test",
+    "coverage": "bun test --coverage",
+    "golden": "bun scripts/golden.ts",
+    "prepublishOnly": "bun run typecheck && bun test && bun run build"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.4",
+    "typescript": "7.0.2"
+  }
+}

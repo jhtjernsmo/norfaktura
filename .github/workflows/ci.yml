@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun test --coverage
+      - run: bun run build
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Smoke test built package on Node 20
+        run: node scripts/smoke.mjs
+
+  golden:
+    # Downloads the official Peppol BIS 3.0 validation artefacts (never committed) and
+    # validates our generated fixtures with the KoSIT validator in Docker.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - run: bun install --frozen-lockfile
+      - run: bun run golden

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+# Official Peppol / KoSIT artefacts are downloaded here at test time and must never be committed.
+.golden/
+*.log
+.DS_Store
