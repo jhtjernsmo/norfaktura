@@ -56,7 +56,7 @@ describe("buildInvoice", () => {
 
   test("writes KID and account number as payment means 30", () => {
     expect(text(doc, "cac:PaymentMeans/cbc:PaymentMeansCode")).toBe("30");
-    expect(text(doc, "cac:PaymentMeans/cbc:PaymentID")).toBe("100100014");
+    expect(text(doc, "cac:PaymentMeans/cbc:PaymentID")).toBe("100100015");
     expect(text(doc, "cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:ID")).toBe("12345678903");
     expect(text(doc, "cac:PaymentTerms/cbc:Note")).toBe("14 dager netto");
   });
@@ -146,5 +146,23 @@ describe("buildCreditNote", () => {
   test("puts a credit note due date in PaymentMeans", () => {
     const withDue = parseXml(buildCreditNote({ ...creditNote, dueDate: "2026-12-01" }));
     expect(text(withDue, "cac:PaymentMeans/cbc:PaymentDueDate")).toBe("2026-12-01");
+  });
+});
+
+describe("periods, prepaid and rounding", () => {
+  test("writes invoice and line periods, prepaid and rounding amounts", () => {
+    const input = {
+      ...basicInvoice,
+      period: { start: "2026-11-01", end: "2026-11-30" },
+      prepaidAmount: 100000,
+      roundingAmount: -45,
+      lines: [{ ...basicInvoice.lines[0], period: { start: "2026-11-01", end: "2026-11-10" }, orderLineReference: "3" }],
+    } as typeof basicInvoice;
+    const doc = parseXml(buildInvoice(input));
+    expect(text(doc, "cac:InvoicePeriod/cbc:StartDate")).toBe("2026-11-01");
+    expect(text(doc, "cac:InvoiceLine/cac:InvoicePeriod/cbc:EndDate")).toBe("2026-11-10");
+    expect(text(doc, "cac:InvoiceLine/cac:OrderLineReference/cbc:LineID")).toBe("3");
+    expect(text(doc, "cac:LegalMonetaryTotal/cbc:PrepaidAmount")).toBe("1000.00");
+    expect(text(doc, "cac:LegalMonetaryTotal/cbc:PayableRoundingAmount")).toBe("-0.45");
   });
 });

@@ -29,7 +29,7 @@ export const basicInvoice: InvoiceInput = {
     address: { street: "Kirkeveien 5", postalCode: "5003", city: "Bergen" },
   },
   delivery: { date: "2026-11-15", address: { street: "Kirkeveien 5", postalCode: "5003", city: "Bergen" } },
-  payment: { kid: "100100014", accountNumber: "12345678903", terms: "14 dager netto" },
+  payment: { kid: "100100015", accountNumber: "12345678903", terms: "14 dager netto" },
   lines: [
     { name: "Hundepass, dag", quantity: 10, unitCode: "DAY", unitPrice: 45000, vat: { category: "S", rate: 25 } },
     {
@@ -92,7 +92,8 @@ export const notVatRegisteredInvoice: InvoiceInput = {
     vatRegistered: false,
     address: { city: "Tromsø", postalCode: "9008" },
   },
-  buyer: basicInvoice.buyer,
+  // BR-O-02: an invoice outside the VAT system carries no VAT identifiers at all.
+  buyer: { name: "Bakeriet Blåbær & Brød AS", orgNumber: BUYER_ORG, address: { city: "Bergen", postalCode: "5003" } },
   payment: { accountNumber: "12345678903" },
   lines: [{ name: "Strikket hundegenser", quantity: 1, unitPrice: 30000, vat: { category: "O", exemptionReason: "Ikke mva-registrert" } }],
 };

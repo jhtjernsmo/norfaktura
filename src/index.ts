@@ -27,3 +27,14 @@ export {
 export { buildCreditNote, buildInvoice } from "./ehf/index.js";
 export { BIS_VERSION, CUSTOMIZATION_ID, PROFILE_ID } from "./ehf/constants.js";
 export type * from "./ehf/types.js";
+export type { BuildOptions } from "./ehf/index.js";
+export {
+  validate,
+  validateInput,
+  validateXml,
+  NorfakturaValidationError,
+  type Severity,
+  type ValidateOptions,
+  type ValidationIssue,
+  type ValidationResult,
+} from "./validate/index.js";
