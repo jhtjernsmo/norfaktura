@@ -204,3 +204,10 @@ describe("SMP safety", () => {
     expect(result.documentTypes).toEqual([]);
   });
 });
+
+describe("nodeResolver", () => {
+  test("loads node:dns lazily and rejects for a reserved .invalid name", async () => {
+    const { nodeResolver } = await import("../../src/elma/sml.js");
+    await expect(nodeResolver("norfaktura-test.invalid")).rejects.toBeDefined();
+  });
+});

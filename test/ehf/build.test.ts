@@ -101,6 +101,17 @@ describe("buildInvoice", () => {
     expect(text(fourth, "cac:Item/cac:ClassifiedTaxCategory/cbc:Percent")).toBe("0");
   });
 
+  test("writes line charges after line allowances", () => {
+    const withCharge = {
+      ...basicInvoice,
+      lines: [{ ...basicInvoice.lines[0]!, charges: [{ amount: 2500, reason: "Ekstra tur" }] }],
+    };
+    const line = findFirst(parseXml(buildInvoice(withCharge)), ["cac:InvoiceLine"]) as ParsedElement;
+    expect(text(line, "cac:AllowanceCharge/cbc:ChargeIndicator")).toBe("true");
+    expect(text(line, "cac:AllowanceCharge/cbc:Amount")).toBe("25.00");
+    expect(text(line, "cac:AllowanceCharge/cbc:AllowanceChargeReason")).toBe("Ekstra tur");
+  });
+
   test("writes delivery date and address", () => {
     expect(text(doc, "cac:Delivery/cbc:ActualDeliveryDate")).toBe("2026-11-15");
     expect(text(doc, "cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:CityName")).toBe("Bergen");
