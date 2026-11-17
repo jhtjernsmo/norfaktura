@@ -8,3 +8,18 @@ export * as vatNumber from "./validators/vat-number.js";
 export type { KidMethod, ValidKid } from "./validators/kid.js";
 export type { ParsedVatNumber } from "./validators/vat-number.js";
 export { type CheckResult, type Issue, type IssueCode, NorfakturaError } from "./result.js";
+
+export * as money from "./money/amount.js";
+export * as vat from "./money/vat.js";
+export type { Ore } from "./money/amount.js";
+export type { VatCategory, VatRate, VatSpec, VatSplit } from "./money/vat.js";
+export {
+  calculateTotals,
+  lineNetAmount,
+  type AllowanceChargeInput,
+  type DocumentAllowanceChargeInput,
+  type TaxSubtotal,
+  type Totals,
+  type TotalsInput,
+  type TotalsLineInput,
+} from "./money/totals.js";
