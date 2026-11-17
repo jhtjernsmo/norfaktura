@@ -15,6 +15,7 @@ export interface DocumentTypeId {
 
 const WILDCARD_SCHEME = "peppol-doctype-wildcard";
 const UBL_VERSION = "2.1";
+const SERVICES = "/services/";
 
 /** Parses `scheme::rootNs::localName##customization::version`. */
 export function parseDocumentTypeId(value: string): DocumentTypeId | undefined {
@@ -65,6 +66,9 @@ export function documentTypesFromServiceGroup(xml: string): string[] {
   }
   return collectHrefs(root, [])
     .map((href) => fullyDecode(href))
-    .map((href) => href.slice(href.indexOf("/services/") + "/services/".length))
+    .map((href) => {
+      const at = href.lastIndexOf(SERVICES);
+      return at < 0 ? "" : href.slice(at + SERVICES.length);
+    })
     .filter((id) => id.length > 0);
 }

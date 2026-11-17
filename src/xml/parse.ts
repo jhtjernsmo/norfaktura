@@ -14,6 +14,24 @@ export interface ParsedElement {
 
 const NAMED_ENTITIES: Readonly<Record<string, string>> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
 const NAME = /^[A-Za-z_][\w.\-:]*/;
+/** Deeper nesting than this is rejected so that recursive walkers cannot overflow the stack. */
+export const MAX_DEPTH = 256;
+
+/** Index just past the `>` that ends the tag starting at `from`, skipping `>` inside quoted values. */
+function tagEnd(xml: string, from: number): number {
+  let quote = "";
+  for (let i = from; i < xml.length; i++) {
+    const ch = xml.charAt(i);
+    if (quote) {
+      if (ch === quote) quote = "";
+    } else if (ch === '"' || ch === "'") {
+      quote = ch;
+    } else if (ch === ">") {
+      return i + 1;
+    }
+  }
+  throw xmlError("Unterminated tag.", "Uavsluttet tagg.");
+}
 
 function xmlError(message: string, messageNo: string): NorfakturaError {
   return new NorfakturaError("MALFORMED_XML", message, messageNo);
@@ -95,7 +113,7 @@ function parseMarkup(xml: string, lt: number, stack: ParsedElement[], setRoot: (
     return end;
   }
   if (xml.startsWith("<!", lt)) throw xmlError("DOCTYPE declarations are not supported.", "DOCTYPE-deklarasjoner støttes ikke.");
-  const gt = skipUntil(xml, lt + 1, ">", "tag");
+  const gt = tagEnd(xml, lt + 1);
   const body = xml.slice(lt + 1, gt - 1);
   if (body.startsWith("/")) {
     closeElement(stack, body.slice(1).trim());
@@ -110,6 +128,7 @@ function parseMarkup(xml: string, lt: number, stack: ParsedElement[], setRoot: (
   if (parent) parent.children.push(element);
   else setRoot(element);
   if (!selfClosing) stack.push(element);
+  if (stack.length > MAX_DEPTH) throw xmlError(`Nesting deeper than ${MAX_DEPTH} levels.`, `Nesting dypere enn ${MAX_DEPTH} nivåer.`);
   return gt;
 }
 

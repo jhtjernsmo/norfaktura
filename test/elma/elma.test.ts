@@ -160,3 +160,47 @@ describe("canReceiveEhf", () => {
     }
   });
 });
+
+describe("SMP safety", () => {
+  test("only follows public http(s) SMP URLs from DNS", async () => {
+    const { isSafeSmpUrl } = await import("../../src/elma/sml.js");
+    expect(isSafeSmpUrl("https://smp.elma-smp.no/")).toBe(true);
+    expect(isSafeSmpUrl("http://smp.example.com/")).toBe(true);
+    for (const bad of [
+      "http://127.0.0.1/",
+      "http://169.254.169.254/",
+      "http://[::1]/",
+      "http://localhost/",
+      "http://intranet/",
+      "http://smp.corp.internal/",
+      "https://user:pw@smp.example.com/",
+      "https://smp.example.com/?x=",
+      "file:///etc/passwd",
+      "not a url",
+    ]) {
+      expect(isSafeSmpUrl(bad)).toBe(false);
+    }
+  });
+
+  test("does not follow redirects", async () => {
+    const redirect = (async () => new Response("", { status: 302, headers: { location: "http://127.0.0.1/" } })) as unknown as typeof fetch;
+    const error = await canReceiveEhf(ORG, { resolveNaptr: async () => naptr(), fetch: redirect }).catch((e: unknown) => e);
+    expect((error as ElmaLookupError).code).toBe("SMP_ERROR");
+  });
+
+  test("rejects oversized and deeply nested SMP answers with typed errors", async () => {
+    const huge = (async () => new Response("x".repeat(2_000_001))) as unknown as typeof fetch;
+    const declared = (async () => new Response("<a/>", { headers: { "content-length": "99999999" } })) as unknown as typeof fetch;
+    const deep = (async () => new Response("<a>".repeat(1000))) as unknown as typeof fetch;
+    for (const f of [huge, declared, deep]) {
+      const error = await canReceiveEhf(ORG, { resolveNaptr: async () => naptr(), fetch: f }).catch((e: unknown) => e);
+      expect((error as ElmaLookupError).code).toBe("INVALID_SMP_RESPONSE");
+    }
+  });
+
+  test("ignores hrefs without a services path", async () => {
+    const body = `<ServiceGroup><ServiceMetadataReference href="${HOST}nothing-here"/></ServiceGroup>`;
+    const result = await canReceiveEhf(ORG, { resolveNaptr: async () => naptr(), fetch: fakeFetch(200, body) });
+    expect(result.documentTypes).toEqual([]);
+  });
+});

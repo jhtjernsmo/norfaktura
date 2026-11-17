@@ -57,6 +57,16 @@ describe("calculateTotals", () => {
     ]);
   });
 
+  test("gives each exemption reason its own subtotal", () => {
+    const totals = calculateTotals({
+      lines: [
+        { quantity: 1, unitPrice: 100, vat: { category: "E", exemptionReason: "Helse" } },
+        { quantity: 1, unitPrice: 200, vat: { category: "E", exemptionReason: "Undervisning" } },
+      ],
+    });
+    expect(totals.taxSubtotals.map((s) => [s.exemptionReason, s.taxableAmount])).toEqual([["Helse", 100], ["Undervisning", 200]]);
+  });
+
   test("throws on non-integer øre amounts", () => {
     expect(() => calculateTotals({ lines: [{ quantity: 1, unitPrice: 1.5, vat: S25 }] })).toThrow(/whole øre/);
   });

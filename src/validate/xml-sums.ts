@@ -72,10 +72,12 @@ export function checkSums(issues: IssueCollector, doc: ParsedElement, info: Root
 /** PEPPOL-EN16931-R051: every currencyID equals the document currency. */
 export function checkCurrencies(issues: IssueCollector, doc: ParsedElement, info: RootInfo): void {
   const currency = textOf(findFirst(doc, ["cbc:DocumentCurrencyCode"]));
+  // BT-111 (VAT total in accounting currency) may use cbc:TaxCurrencyCode instead.
+  const taxCurrency = textOf(findFirst(doc, ["cbc:TaxCurrencyCode"]));
   const visit = (node: ParsedElement, path: string): void => {
     const here = `${path}/${node.name}`;
     const id = node.attrs.currencyID;
-    if (id !== undefined && id !== currency) {
+    if (id !== undefined && id !== currency && !(id === taxCurrency && here.endsWith("cac:TaxTotal/cbc:TaxAmount"))) {
       issues.fatal("PEPPOL-EN16931-R051", here, `currencyID "${id}" differs from the document currency.`, `currencyID «${id}» er ulik dokumentets valuta.`);
     }
     for (const child of node.children) visit(child, here);

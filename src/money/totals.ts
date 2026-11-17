@@ -85,8 +85,9 @@ interface Group {
   taxable: Ore;
 }
 
+/** Category + rate, plus the exemption reason so different reasons get their own subtotal. */
 function groupKey(spec: VatSpec): string {
-  return `${spec.category}:${effectiveRate(spec) ?? "-"}`;
+  return JSON.stringify([spec.category, effectiveRate(spec), spec.exemptionReason ?? "", spec.exemptionReasonCode ?? ""]);
 }
 
 function addToGroup(groups: Map<string, Group>, spec: VatSpec, amount: Ore): void {

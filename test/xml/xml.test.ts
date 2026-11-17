@@ -19,7 +19,7 @@ describe("escapeXml", () => {
   });
 
   test("allows tabs and newlines", () => {
-    expect(escapeXml("a\tb\nc\r")).toBe("a\tb\nc\r");
+    expect(escapeXml("a\tb\nc")).toBe("a\tb\nc");
   });
 });
 
@@ -81,5 +81,16 @@ describe("parseXml", () => {
     expect(findAll(doc, ["p", "q"]).map((n) => textOf(n))).toEqual(["1", "2", "3"]);
     expect(findFirst(doc, ["nope"])).toBeUndefined();
     expect(textOf(undefined)).toBeUndefined();
+  });
+});
+
+describe("review hardening", () => {
+  test("keeps carriage returns and allows '>' inside attribute values", () => {
+    expect(escapeXml("a\r\nb")).toBe("a&#xD;\nb");
+    expect(parseXml('<a b="x>y"/>').attrs.b).toBe("x>y");
+  });
+
+  test("rejects nesting deeper than 256 levels", () => {
+    expect(() => parseXml(`${"<a>".repeat(300)}${"</a>".repeat(300)}`)).toThrow(/Nesting/);
   });
 });

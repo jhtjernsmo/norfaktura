@@ -10,6 +10,8 @@ describe("money.toOre", () => {
     expect(money.toOre(19.99)).toBe(1999);
     expect(money.toOre(0.1 + 0.2)).toBe(30);
     expect(money.toOre("12")).toBe(1200);
+    expect(money.toOre(-0.125)).toBe(-13);
+    expect(Object.is(money.toOre(-0.004), 0)).toBe(true);
   });
 
   test("rejects more than two decimals and garbage", () => {

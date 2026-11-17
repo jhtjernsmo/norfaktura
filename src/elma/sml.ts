@@ -32,8 +32,29 @@ function smpUrlFromRegexp(regexp: string): string | undefined {
   const delimiter = regexp.charAt(0);
   const parts = regexp.split(delimiter);
   if (parts.length !== 4 || parts[1] !== ".*") return undefined;
-  const url = parts[2] ?? "";
-  return /^https?:\/\/[^\s/]+/i.test(url) ? url : undefined;
+  return isSafeSmpUrl(parts[2] ?? "") ? parts[2] : undefined;
+}
+
+const IPV4 = /^\d{1,3}(\.\d{1,3}){3}$/;
+const LOCAL_SUFFIXES = ["localhost", ".localhost", ".local", ".internal", ".home.arpa"];
+
+/**
+ * The SMP URL comes from DNS, so it is untrusted. Only plain http(s) URLs to public host names
+ * are followed: no IP literals, no local names, no credentials, query or fragment.
+ */
+export function isSafeSmpUrl(value: string): boolean {
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    return false;
+  }
+  if (url.protocol !== "https:" && url.protocol !== "http:") return false;
+  if (url.username || url.password || url.search || url.hash || /[?#]/.test(value)) return false;
+  const host = url.hostname.toLowerCase();
+  if (host.startsWith("[") || host.includes(":") || IPV4.test(host)) return false;
+  if (!host.includes(".") || LOCAL_SUFFIXES.some((s) => host === s || host.endsWith(s))) return false;
+  return true;
 }
 
 /** Picks the SMP URL from NAPTR records (lowest order, then preference). */

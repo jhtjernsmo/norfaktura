@@ -20,6 +20,8 @@ const ESCAPES: Readonly<Record<string, string>> = {
   ">": "&gt;",
   '"': "&quot;",
   "'": "&apos;",
+  // A parser would normalise a raw CR away; the reference keeps it.
+  "\r": "&#xD;",
 };
 
 /** Escapes text for use in XML content or attribute values. */
@@ -31,7 +33,7 @@ export function escapeXml(value: string): string {
       "Teksten inneholder et kontrolltegn som ikke er tillatt i XML.",
     );
   }
-  return value.replace(/[&<>"']/g, (ch) => ESCAPES[ch] ?? ch);
+  return value.replace(/[&<>"'\r]/g, (ch) => ESCAPES[ch] ?? ch);
 }
 
 function isElement(node: XmlElement | undefined): node is XmlElement {

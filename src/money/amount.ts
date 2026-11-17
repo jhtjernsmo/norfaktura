@@ -60,7 +60,7 @@ function invalidAmount(input: unknown): NorfakturaError {
 export function toOre(kroner: number | string): Ore {
   if (typeof kroner === "number") {
     if (!Number.isFinite(kroner)) throw invalidAmount(kroner);
-    const ore = Math.round(kroner * 100);
+    const ore = Math.sign(kroner) * Math.round(Math.abs(kroner) * 100) + 0;
     assertOre(ore);
     return ore;
   }

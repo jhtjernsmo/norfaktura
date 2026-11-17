@@ -20,7 +20,7 @@ export { type NaptrRecord, type NaptrResolver, PEPPOL_SML_ZONE, smlHostname } fr
 export { type DocumentTypeId, parseDocumentTypeId } from "./smp.js";
 
 const DEFAULT_TIMEOUT_MS = 5000;
-const MAX_RESPONSE_CHARS = 2_000_000;
+const MAX_RESPONSE_BYTES = 2_000_000;
 /** ELMA answers 406 to `application/xml` alone; it serves `text/xml`. */
 const SMP_ACCEPT = "text/xml, application/xml;q=0.9, */*;q=0.8";
 
@@ -73,20 +73,50 @@ async function fetchServiceGroup(url: string, options: ElmaOptions, deadline: nu
   const signal = AbortSignal.timeout(Math.max(1, deadline - Date.now()));
   let response: Response;
   try {
-    response = await (options.fetch ?? fetch)(url, { signal, headers: { accept: SMP_ACCEPT }, redirect: "follow" });
+    response = await (options.fetch ?? fetch)(url, { signal, headers: { accept: SMP_ACCEPT }, redirect: "manual" });
   } catch (error) {
     if (signal.aborted) throw timeoutError();
     throw new ElmaLookupError("SMP_ERROR", "Could not reach the SMP.", "Fikk ikke kontakt med SMP-en.", { cause: error });
   }
   if (response.status === 404) return undefined;
+  if (response.type === "opaqueredirect" || (response.status >= 300 && response.status < 400)) {
+    // Redirects are not followed: the target would bypass the SMP URL safety check.
+    throw new ElmaLookupError("SMP_ERROR", "The SMP answered with a redirect, which is not followed.", "SMP-en svarte med en omdirigering, som ikke følges.");
+  }
   if (!response.ok) {
     throw new ElmaLookupError("SMP_ERROR", `The SMP answered HTTP ${response.status}.`, `SMP-en svarte HTTP ${response.status}.`);
   }
-  const body = await response.text();
-  if (body.length > MAX_RESPONSE_CHARS) {
-    throw new ElmaLookupError("INVALID_SMP_RESPONSE", "The SMP answer is too large.", "SMP-svaret er for stort.");
+  return readLimited(response);
+}
+
+const tooLarge = (): ElmaLookupError =>
+  new ElmaLookupError("INVALID_SMP_RESPONSE", "The SMP answer is too large.", "SMP-svaret er for stort.");
+
+/** Reads the body as text but stops at MAX_RESPONSE_BYTES, so a hostile SMP cannot exhaust memory. */
+async function readLimited(response: Response): Promise<string> {
+  const declared = Number(response.headers.get("content-length") ?? "0");
+  if (declared > MAX_RESPONSE_BYTES) throw tooLarge();
+  if (!response.body) return "";
+  const reader = response.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > MAX_RESPONSE_BYTES) {
+      await reader.cancel();
+      throw tooLarge();
+    }
+    chunks.push(value);
   }
-  return body;
+  const all = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    all.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(all);
 }
 
 /**
