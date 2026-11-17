@@ -4,6 +4,14 @@
   "description": "Norwegian invoicing toolkit: KID, account and organisation numbers, MVA (VAT) in øre, and EHF / Peppol BIS Billing 3.0 invoices. Zero dependencies.",
   "license": "MIT",
   "author": "Jonas Hollund Tjernsmo",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jhtjernsmo/norfaktura.git"
+  },
+  "homepage": "https://github.com/jhtjernsmo/norfaktura#readme",
+  "bugs": {
+    "url": "https://github.com/jhtjernsmo/norfaktura/issues"
+  },
   "type": "module",
   "sideEffects": false,
   "engines": {
