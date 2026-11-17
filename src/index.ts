@@ -23,3 +23,7 @@ export {
   type TotalsInput,
   type TotalsLineInput,
 } from "./money/totals.js";
+
+export { buildCreditNote, buildInvoice } from "./ehf/index.js";
+export { BIS_VERSION, CUSTOMIZATION_ID, PROFILE_ID } from "./ehf/constants.js";
+export type * from "./ehf/types.js";
