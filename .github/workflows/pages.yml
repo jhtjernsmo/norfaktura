@@ -1,0 +1,58 @@
+name: Site
+
+# Builds site/ and deploys it to GitHub Pages.
+# Needs Settings > Pages > Source: "GitHub Actions" before the deploy job can succeed.
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "src/**", "package.json", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: bun install --frozen-lockfile
+      - name: Install site tools
+        working-directory: site
+        run: bun install --frozen-lockfile
+      - name: Run every code example against the packed package
+        working-directory: site
+        # The live ELMA lookups are skipped in CI; run them locally with `bun snippets.ts`.
+        run: SNIPPETS_OFFLINE=1 bun snippets.ts
+      - name: Build
+        working-directory: site
+        run: bun build.ts
+      - name: Check links, HTML and SEO tags
+        working-directory: site
+        run: bun check.ts
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
