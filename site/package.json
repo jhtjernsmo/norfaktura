@@ -1,0 +1,17 @@
+{
+  "name": "norfaktura-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun build.ts",
+    "serve": "bun serve.ts",
+    "check": "bun check.ts",
+    "snippets": "bun snippets.ts",
+    "og": "bun og.ts",
+    "screens": "bun screens.ts"
+  },
+  "devDependencies": {
+    "html-validate": "9.7.2",
+    "playwright": "1.65.1"
+  }
+}

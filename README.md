@@ -18,7 +18,7 @@ Peppol libraries leave out:
 
 Zero runtime dependencies. ESM with type declarations. Runs on Node 20+, Bun and Deno.
 
-> **Status: v0.1, not published yet.** The API may change before 1.0.
+> **Status: v0.1, published on npm as `norfaktura`.** The API may change before 1.0.
 
 ## Why
 
@@ -184,9 +184,9 @@ repository or the npm package. The golden test downloads them at test time into 
 
 ## Disclaimer
 
-- Provided **as is** under the MIT licence, without warranty.
-- The business issuing the invoice keeps the bookkeeping duty (bokføringsplikt) and is responsible for
-  its invoices being correct.
+- Provided **as is** under the MIT licence, without warranty. The authors accept no liability.
+- **You are fully responsible** for how you use it. The business issuing the invoice keeps the
+  bookkeeping duty (bokføringsplikt) and is responsible for its invoices, VAT and accounts being correct.
 - This package only builds and checks documents. Sending goes through **your own Peppol access point**.
 - This package is not certified by OpenPeppol, DFØ or anyone else.
 
@@ -194,7 +194,8 @@ repository or the npm package. The golden test downloads them at test time into 
 
 `norfaktura` lager KID, sjekker kontonummer, org.nr og MVA-nummer, regner MVA i hele øre og bygger
 EHF-fakturaer og kreditnotaer (Peppol BIS Billing 3.0). Valideringsfeil har norsk tekst i `messageNo`.
-Pakken sender ikke fakturaer: det gjør aksesspunktet ditt. Bokføringsplikten ligger hos virksomheten.
+Pakken sender ikke fakturaer: det gjør aksesspunktet ditt. Pakken leveres som den er, uten garanti.
+Du som bruker den har hele ansvaret for at fakturaene og regnskapet ditt er riktige.
 
 ## Licence
 
