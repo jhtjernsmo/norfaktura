@@ -61,7 +61,7 @@ ${snippet("no-skjema", { label: "skjema.ts" })}
 <ul>
 <li>Den sender ikke fakturaer. Det gjør aksesspunktet ditt (for eksempel Storecove, Pagero eller Maventa).</li>
 <li>Den er ikke sertifisert av OpenPeppol eller DFØ.</li>
-<li>Bokføringsplikten og ansvaret for at fakturaen er riktig ligger hos virksomheten som fakturerer.</li>
+<li>Den leveres som den er, uten garanti. Du som bruker den har hele ansvaret, og bokføringsplikten og ansvaret for at fakturaen er riktig ligger hos virksomheten som fakturerer.</li>
 </ul>
 <p>Dokumentasjonen er på engelsk. Valideringsmeldinger og feilmeldinger finnes på norsk. Kildekoden ligger på GitHub under MIT-lisens.</p>
 </section>

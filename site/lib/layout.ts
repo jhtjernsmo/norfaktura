@@ -177,6 +177,11 @@ function footer(page: PageDef, ctx: Ctx): string {
       ? "Ikke tilknyttet Skatteetaten, DFØ eller OpenPeppol. Aksesspunktets validering er fasit."
       : "Not affiliated with Skatteetaten, DFØ or OpenPeppol. Your access point's validation has the final word."
   }</p>
+<p>${
+    no
+      ? "Leveres som den er, uten garanti. Du som bruker pakken har hele ansvaret for at fakturaene og regnskapet ditt er riktige og følger regelverket."
+      : "Provided as is, without warranty. You are fully responsible for your use of it, including that your invoices and bookkeeping are correct and follow the law."
+  }</p>
 <p>${no ? "Sist oppdatert" : "Last updated"} <time datetime="${LAST_UPDATED}">${LAST_UPDATED}</time>. <a href="${ctx.link(no ? "" : "no/")}" hreflang="${no ? "en" : "nb"}" lang="${no ? "en" : "nb"}">${no ? "English" : "Norsk"}</a></p>
 </div>
 </footer>`;

@@ -60,6 +60,7 @@ ${MODULES.map(([path, name, text, call]) => `<li><h3><a href="${ctx.link(path)}"
 <li>It does not send invoices. Sending goes through your Peppol access point (for example Storecove, Pagero or Maventa).</li>
 <li>It is not a full Schematron validation. The access point's validation has the final word.</li>
 <li>It is not certified by OpenPeppol, DFØ or anyone else.</li>
+<li>It comes with no warranty. You are fully responsible for your invoices and bookkeeping.</li>
 <li>It does not read incoming invoices into a data model yet.</li>
 </ul>
 </div>

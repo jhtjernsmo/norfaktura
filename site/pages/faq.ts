@@ -10,6 +10,10 @@ function items(link: (path: string) => string): FaqItem[] {
       answer: `No. It builds and checks EHF documents. Sending goes over the Peppol network through an access point, such as Storecove, Pagero or Maventa. Your code hands the XML to the access point's API.`,
     },
     {
+      question: "Who is responsible if an invoice is wrong?",
+      answer: `You are. norfaktura is provided as is under the MIT licence, without any warranty, and the authors accept no liability. The business issuing the invoice keeps the bookkeeping duty (bokføringsplikt) and is fully responsible for its invoices, VAT and accounts being correct. Check the results, and ask an accountant or Skatteetaten when in doubt.`,
+    },
+    {
       question: "Do I need my own Peppol access point?",
       answer: `No. Running an access point needs an agreement with DFØ, the Norwegian Peppol Authority, and Peppol certificates. An invoicing app uses an existing access point instead. See <a href="${SOURCES.anskaffelserPeppol}">anskaffelser.no</a>.`,
     },
