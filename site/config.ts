@@ -25,9 +25,9 @@ export const INSTALL_COMMAND = `npm install ${pkg.name}`;
 export const INSTALL_ALTERNATIVES = [`bun add ${pkg.name}`, `pnpm add ${pkg.name}`, `deno add npm:${pkg.name}`] as const;
 
 /**
- * Set to true once the package is on npm. While false, the install box carries a one-line notice.
+ * True since norfaktura 0.1.0 was published to npm (2026-12-08). While false, the install box carries a one-line notice.
  */
-export const NPM_PUBLISHED = false;
+export const NPM_PUBLISHED = true;
 
 /** Date shown as "last updated" and used as lastmod in the sitemap. */
 export const LAST_UPDATED = process.env.SITE_LAST_UPDATED ?? "2026-12-08";

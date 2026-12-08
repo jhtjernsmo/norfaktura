@@ -18,7 +18,7 @@ Peppol libraries leave out:
 
 Zero runtime dependencies. ESM with type declarations. Runs on Node 20+, Bun and Deno.
 
-> **Status: v0.1, not published yet.** The API may change before 1.0.
+> **Status: v0.1, published on npm as `norfaktura`.** The API may change before 1.0.
 
 ## Why
 
