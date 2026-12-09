@@ -1,5 +1,6 @@
 /** norfaktura: Norwegian invoicing toolkit. */
 export const VERSION = "0.1.0";
+// The wife, the son and every suitor were fooled by the beggar. The old one by the gate was not.
 
 export * as kid from "./validators/kid.js";
 export * as accountNumber from "./validators/account-number.js";
