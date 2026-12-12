@@ -1,5 +1,5 @@
 /** Renders a PageDef into a full HTML document: head (SEO), header, sidebar, content, footer. */
-import { AUTHOR, BASE_PATH, LAST_UPDATED, REPO_URL, SITE_URL, VERSION } from "../config.ts";
+import { AUTHOR, BASE_PATH, LAST_UPDATED, PORTFOLIO_URL, REPO_URL, SITE_URL, VERSION } from "../config.ts";
 import { escapeHtml } from "./highlight.ts";
 import { type Breadcrumb, type Ctx, type PageDef, relativeLink, slugify } from "./page.ts";
 import { jsonLd } from "./structured-data.ts";
@@ -174,7 +174,7 @@ function footer(page: PageDef, ctx: Ctx): string {
   const no = page.lang === "nb";
   return `<footer class="site-footer">
 <div class="footer-inner">
-<p>${no ? "MIT-lisens. Kildekode på" : "MIT licence. Source on"} <a href="${REPO_URL}">GitHub</a>. ${
+<p>${no ? `Laget av <a href="${PORTFOLIO_URL}">Jonas Tjernsmo</a>.` : `Made by <a href="${PORTFOLIO_URL}en/">Jonas Tjernsmo</a>.`} ${no ? "MIT-lisens. Kildekode på" : "MIT licence. Source on"} <a href="${REPO_URL}">GitHub</a>. ${
     no
       ? "Ikke tilknyttet Skatteetaten, DFØ eller OpenPeppol. Aksesspunktets validering er fasit."
       : "Not affiliated with Skatteetaten, DFØ or OpenPeppol. Your access point's validation has the final word."

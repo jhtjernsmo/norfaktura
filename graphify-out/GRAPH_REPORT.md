@@ -4,12 +4,12 @@
 - cluster-only mode — file stats not available
 
 ## Summary
-- 749 nodes · 1887 edges · 25 communities (23 shown, 2 thin omitted)
+- 749 nodes · 1888 edges · 25 communities (23 shown, 2 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 44 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f40a110c`
+- Built from commit: `dca06f89`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -101,16 +101,16 @@ Cohesion: 0.12
 Nodes (35): isDigits(), mod10CheckDigit(), MOD11_WEIGHTS, mod11CheckValue(), stripSeparators(), CheckResult, fail(), Issue (+27 more)
 
 ### Community 8 - "Community 8"
-Cohesion: 0.06
-Nodes (36): author, bugs, url, description, devDependencies, @types/bun@1.4.4, typescript@7.0.2, import (+28 more)
+Cohesion: 0.15
+Nodes (27): REPO_URL, PageDef, c(), installAlternatives(), installBox(), note(), table(), codeBlock() (+19 more)
 
 ### Community 9 - "Community 9"
 Cohesion: 0.06
-Nodes (34): runs-on, steps, concurrency, cancel-in-progress, group, environment, needs, permissions (+26 more)
+Nodes (36): author, bugs, url, description, devDependencies, @types/bun@1.4.4, typescript@7.0.2, import (+28 more)
 
 ### Community 10 - "Community 10"
-Cohesion: 0.13
-Nodes (26): escapeHtml(), highlight(), Lang, Rule, SH_RULES, span(), tokenize(), TS_KEYWORDS (+18 more)
+Cohesion: 0.06
+Nodes (34): runs-on, steps, concurrency, cancel-in-progress, group, environment, needs, permissions (+26 more)
 
 ### Community 11 - "Community 11"
 Cohesion: 0.07
@@ -118,57 +118,57 @@ Nodes (26): compilerOptions, declaration, declarationMap, outDir, rootDir, sourc
 
 ### Community 12 - "Community 12"
 Cohesion: 0.13
-Nodes (23): checkExternal(), checkHreflang(), checkHtml(), checkLinks(), checkSeo(), checkSitemap(), checkUnique(), decode() (+15 more)
+Nodes (25): escapeHtml(), highlight(), Lang, Rule, SH_RULES, span(), tokenize(), TS_KEYWORDS (+17 more)
 
 ### Community 13 - "Community 13"
-Cohesion: 0.15
-Nodes (20): AUTHOR, INSTALL_ALTERNATIVES, INSTALL_COMMAND, LAST_UPDATED, LICENSE, NPM_PUBLISHED, PACKAGE_NAME, REPO_URL (+12 more)
+Cohesion: 0.13
+Nodes (23): checkExternal(), checkHreflang(), checkHtml(), checkLinks(), checkSeo(), checkSitemap(), checkUnique(), decode() (+15 more)
 
 ### Community 14 - "Community 14"
-Cohesion: 0.28
-Nodes (13): PageDef, c(), installAlternatives(), note(), table(), codeBlock(), CodeOptions, displaySource() (+5 more)
-
-### Community 15 - "Community 15"
 Cohesion: 0.10
 Nodes (21): runs-on, steps, jobs, golden, test, name, on, pull_request (+13 more)
+
+### Community 15 - "Community 15"
+Cohesion: 0.17
+Nodes (18): AUTHOR, INSTALL_ALTERNATIVES, INSTALL_COMMAND, LAST_UPDATED, LICENSE, PACKAGE_NAME, PORTFOLIO_URL, VERSION (+10 more)
 
 ### Community 16 - "Community 16"
 Cohesion: 0.12
 Nodes (11): BASE_PATH, Card, CARDS, STATIC, DEFAULT_PATHS, OUT, server, WIDTHS (+3 more)
 
 ### Community 17 - "Community 17"
-Cohesion: 0.22
-Nodes (12): demo, demoForm(), demoPaper(), demoXml(), field(), Breadcrumb, Ctx, FaqItem (+4 more)
+Cohesion: 0.24
+Nodes (11): demo, demoForm(), demoPaper(), demoXml(), field(), Breadcrumb, Ctx, PageKind (+3 more)
 
 ### Community 18 - "Community 18"
-Cohesion: 0.14
-Nodes (13): ehfPage, mvaPage, kidPage, numbersPage, docsIndex, gettingStarted, elmaPage, validationPage (+5 more)
-
-### Community 19 - "Community 19"
 Cohesion: 0.31
 Nodes (9): SNIPPET_DIR, instrument(), main(), must(), preparePackage(), ROOT, run(), typecheck() (+1 more)
 
-### Community 20 - "Community 20"
+### Community 19 - "Community 19"
 Cohesion: 0.33
 Nodes (9): build(), bundleDemo(), DIST, outputFile(), robots(), sitemap(), STATIC, absoluteUrl() (+1 more)
 
-### Community 21 - "Community 21"
+### Community 20 - "Community 20"
 Cohesion: 0.28
 Nodes (8): html-validate, playwright, devDependencies, html-validate@9.7.2, playwright@1.65.1, name, private, type
 
-### Community 22 - "Community 22"
+### Community 21 - "Community 21"
 Cohesion: 0.29
 Nodes (7): scripts, build, check, og, screens, serve, snippets
 
+### Community 22 - "Community 22"
+Cohesion: 0.33
+Nodes (4): NPM_PUBLISHED, SITE_URL, FaqItem, faq
+
 ## Knowledge Gaps
 - **1 isolated node(s):** `RFC-4648`
-  These have ≤1 connection - possible missing edges. (Counts symbols only; 223 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges. (Counts symbols only; 222 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `BIS_VERSION` connect `Community 13` to `Community 1`, `Community 4`, `Community 14`, `Community 16`, `Community 17`?**
+- **Why does `BIS_VERSION` connect `Community 17` to `Community 1`, `Community 4`, `Community 8`, `Community 15`, `Community 16`, `Community 22`?**
   _High betweenness centrality (0.054) - this node is a cross-community bridge._
 - **What connects `RFC-4648` to the rest of the system?**
   _1 weakly-connected nodes found - possible missing edges._
@@ -178,7 +178,7 @@ _Questions this graph is uniquely positioned to answer:_
   _High betweenness centrality (0.026) - this node is a cross-community bridge._
 - **Should `Community 1` be split into smaller, more focused modules?**
   _Cohesion score 0.07433489827856025 - nodes in this community are weakly interconnected._
-- **Why does `playwright` connect `Community 21` to `Community 16`?**
+- **Why does `playwright` connect `Community 20` to `Community 16`?**
   _High betweenness centrality (0.022) - this node is a cross-community bridge._
 - **Should `Community 2` be split into smaller, more focused modules?**
   _Cohesion score 0.10407239819004525 - nodes in this community are weakly interconnected._

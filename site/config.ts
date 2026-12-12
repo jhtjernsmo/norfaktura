@@ -11,6 +11,8 @@ export const SITE_URL = withSlash(process.env.SITE_URL ?? "https://jhtjernsmo.gi
 export const BASE_PATH = new URL(SITE_URL).pathname;
 
 export const REPO_URL = "https://github.com/jhtjernsmo/norfaktura";
+/** Linked from the footer. The English version is under en/. */
+export const PORTFOLIO_URL = "https://tjernsmo.no/";
 export const PACKAGE_NAME = pkg.name;
 export const VERSION = pkg.version;
 export const LICENSE = pkg.license;
