@@ -17,6 +17,8 @@ const DIST = join(import.meta.dir, "dist");
 const TITLE_MAX = 60;
 const DESC_MIN = 70;
 const DESC_MAX = 160;
+/** Google Search Console ownership files: one line of text, not a page. */
+const SEARCH_CONSOLE_FILE = /^google[0-9a-f]+\.html$/;
 
 interface Finding {
   readonly file: string;
@@ -31,7 +33,7 @@ function htmlFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
     const path = join(dir, name);
     if (statSync(path).isDirectory()) return htmlFiles(path);
-    return path.endsWith(".html") ? [path] : [];
+    return path.endsWith(".html") && !SEARCH_CONSOLE_FILE.test(name) ? [path] : [];
   });
 }
 
