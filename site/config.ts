@@ -30,7 +30,7 @@ export const INSTALL_ALTERNATIVES = [`bun add ${pkg.name}`, `pnpm add ${pkg.name
 export const NPM_PUBLISHED = true;
 
 /** Date shown as "last updated" and used as lastmod in the sitemap. */
-export const LAST_UPDATED = process.env.SITE_LAST_UPDATED ?? "2026-12-08";
+export const LAST_UPDATED = process.env.SITE_LAST_UPDATED ?? "2026-12-12";
 
 function withSlash(url: string): string {
   return url.endsWith("/") ? url : `${url}/`;

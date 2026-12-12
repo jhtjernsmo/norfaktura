@@ -47,12 +47,19 @@ Sitemap: ${absoluteUrl("sitemap.xml")}
 `;
 }
 
-export function build(): number {
+/** Bundles the package and the example invoice for the browser. */
+async function bundleDemo(): Promise<void> {
+  const result = await Bun.build({ entrypoints: [join(import.meta.dir, "demo.ts")], outdir: DIST, target: "browser", minify: true });
+  if (!result.success) throw new AggregateError(result.logs, "Could not bundle demo.ts");
+}
+
+export async function build(): Promise<number> {
   const byPath = new Map(PAGES.map((p) => [p.path, p]));
   if (byPath.size !== PAGES.length) throw new Error("Two pages share a path");
   rmSync(DIST, { recursive: true, force: true });
   mkdirSync(DIST, { recursive: true });
   if (existsSync(STATIC)) cpSync(STATIC, DIST, { recursive: true });
+  await bundleDemo();
   for (const page of PAGES) {
     const file = outputFile(page);
     mkdirSync(dirname(file), { recursive: true });
@@ -66,6 +73,6 @@ export function build(): number {
 }
 
 if (import.meta.main) {
-  const count = build();
+  const count = await build();
   console.log(`Built ${count} pages for ${SITE_URL} into ${DIST}`);
 }

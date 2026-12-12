@@ -1,5 +1,6 @@
 import { BIS_VERSION } from "../config.ts";
 import type { PageDef } from "../lib/page.ts";
+import { demoForm, demoPaper, demoXml } from "../lib/demo-parts.ts";
 import { installBox } from "../lib/parts.ts";
 import { snippet } from "../lib/snippets.ts";
 import { SOURCES } from "../lib/sources.ts";
@@ -26,13 +27,22 @@ export const home: PageDef = {
 <section class="hero">
 <div class="hero-text">
 <h1>Norwegian invoicing for TypeScript</h1>
-<p class="lead">KID numbers, account and organisation numbers, MVA in whole øre, and EHF invoices (Peppol BIS Billing 3.0) that follow the Norwegian rules. Zero runtime dependencies. Runs on Node 20+, Bun and Deno.</p>
+<p class="lead">KID, MVA, organisation numbers and EHF invoices (Peppol BIS Billing 3.0), with no runtime dependencies. Runs on Node 20+, Bun and Deno.</p>
 ${installBox()}
-<p class="hero-links"><a class="button" href="${ctx.link("docs/getting-started/")}">Get started</a> <a class="button button-quiet" href="${ctx.link("e-invoicing-norway/")}">What changes in 2027</a></p>
+<p class="hero-links"><a class="button" href="${ctx.link("docs/getting-started/")}">Get started</a></p>
+${demoForm("en")}
 </div>
-<div class="hero-code">
+${demoPaper("en")}
+</section>
+
+${demoXml("The same invoice as EHF", "<p>The package makes the invoice above, right here in your browser. <code>buildInvoice</code> writes the XML, and <code>validate</code> checks it against the EN 16931, Peppol and Norwegian rules.</p>")}
+
+<section class="split">
+<div>
+<h2>All it takes in code</h2>
+<p>Amounts are whole numbers in øre, so the totals always add up. The MVA lines and the Norwegian EHF details are filled in for you.</p>
+</div>
 ${snippet("quickstart", { label: "invoice.ts" })}
-</div>
 </section>
 
 <section class="band">

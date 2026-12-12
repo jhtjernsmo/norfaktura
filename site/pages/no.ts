@@ -1,5 +1,6 @@
 import { BIS_VERSION } from "../config.ts";
 import type { PageDef } from "../lib/page.ts";
+import { demoForm, demoPaper, demoXml } from "../lib/demo-parts.ts";
 import { installBox } from "../lib/parts.ts";
 import { snippet } from "../lib/snippets.ts";
 import { SOURCES } from "../lib/sources.ts";
@@ -18,13 +19,22 @@ export const no: PageDef = {
 <section class="hero">
 <div class="hero-text">
 <h1>EHF-faktura, KID og MVA i TypeScript</h1>
-<p class="lead"><code>norfaktura</code> er en åpen kildekode-pakke for norsk fakturering i TypeScript og JavaScript. Den lager og kontrollerer KID-nummer, validerer organisasjonsnummer og kontonummer, regner MVA i hele øre og bygger EHF-fakturaer etter Peppol BIS Billing 3.0. Ingen avhengigheter. Node 20+, Bun og Deno.</p>
+<p class="lead"><code>norfaktura</code> er en åpen kildekode-pakke for norsk fakturering i TypeScript og JavaScript. Den lager KID-nummer, validerer organisasjonsnummer og kontonummer, regner MVA og bygger EHF-fakturaer. Ingen avhengigheter. Node 20+, Bun og Deno.</p>
 ${installBox("nb")}
 <p class="hero-links"><a class="button" href="${ctx.link("docs/getting-started/")}" hreflang="en">Kom i gang (engelsk)</a></p>
+${demoForm("nb")}
 </div>
-<div class="hero-code">
+${demoPaper("nb")}
+</section>
+
+${demoXml("Den samme fakturaen som EHF", "<p>Pakken lager fakturaen over, rett i nettleseren din. <code>buildInvoice</code> skriver XML-en, og <code>validate</code> sjekker den mot reglene i EN 16931, Peppol og de norske tilleggene.</p>")}
+
+<section class="split">
+<div>
+<h2>Sjekk det kunden skriver inn</h2>
+<p>Hver feil har en norsk melding, klar til å vises i et skjema.</p>
+</div>
 ${snippet("no-skjema", { label: "skjema.ts" })}
-</div>
 </section>
 
 <section class="band">

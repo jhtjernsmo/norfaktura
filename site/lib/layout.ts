@@ -80,7 +80,9 @@ ${hreflang}
 <link rel="icon" href="${assets}favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="${assets}apple-touch-icon.png">
 <link rel="stylesheet" href="${assets}style.css">
+<link rel="preload" href="${assets}fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <script src="${assets}site.js" defer></script>
+${isHome ? `<script src="${assets}demo.js" type="module"></script>` : ""}
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="${SITE_NAME}">
 <meta property="og:title" content="${escapeHtml(page.title)}">
