@@ -70,7 +70,9 @@ ${table(
     row("buyerReference", "The buyer's reference (BT-10). Peppol requires this or orderReference."),
     row("orderReference", "The buyer's purchase order number (BT-13)."),
     row("currency", "ISO 4217 code. Default NOK. Amounts are always in minor units."),
+    row("exchangeRate", "Kroner per 1 unit of currency, for example 11.7325 for EUR. Required when a document in another currency has VAT."),
     row("note", "Free text on the invoice."),
+    row("attachments", "Supporting documents: { id, description, file, url }. See below."),
     row("period", "Invoice period: { start, end }."),
     row("delivery", "{ date, address, locationId, partyName }."),
     row("lines", "At least one line (BR-16)."),
@@ -137,6 +139,14 @@ ${snippet("ehf-credit-note")}
 <h2>Foreign buyers, IBAN and reverse charge</h2>
 <p>A buyer without a Norwegian org.nr needs an explicit Peppol ${c("endpoint")}. With an IBAN the payment means code becomes 58.</p>
 ${snippet("ehf-iban")}
+
+<h2>VAT in NOK</h2>
+<p>Norwegian bookkeeping rules (bokføringsforskriften § 5-1-1 no. 6) say that VAT must be stated in Norwegian kroner, also when the invoice is in another currency. Give ${c("exchangeRate")} and the NOK amount is written next to the one in the document currency. ${c("calculateTotals")} returns it as ${c("taxTotalNok")}, so a PDF can show the same number.</p>
+<p>The package does not fetch rates. Norges Bank quotes some currencies, such as SEK, DKK and JPY, per 100 units: divide those by 100.</p>
+${snippet("ehf-currency")}
+
+<h2>Attachments</h2>
+<p>Put a file inside the invoice with ${c("file: { name, mimeType, content }")}, where the content is a ${c("Uint8Array")} or a base64 string, or point to it with ${c("url")}. Peppol allows PDF, PNG, JPEG, CSV, XLSX and ODS. Access points set their own size limits, so check yours before you send large files.</p>
 
 ${note(`Rule set: Peppol BIS Billing ${BIS_VERSION}. Peppol updates the rules about twice a year. Read the <a href="${SOURCES.bis3}">BIS Billing 3.0 specification</a> and the Norwegian <a href="${SOURCES.ehfG3}">EHF documentation from DFØ</a> for the full picture.`)}
 `;

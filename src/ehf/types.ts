@@ -2,6 +2,7 @@
 import type { Ore } from "../money/amount.js";
 import type { AllowanceChargeInput, DocumentAllowanceChargeInput } from "../money/totals.js";
 import type { VatSpec } from "../money/vat.js";
+import type { ATTACHMENT_MIME_TYPES } from "./constants.js";
 
 /** Date as `YYYY-MM-DD`. */
 export type IsoDate = string;
@@ -111,12 +112,36 @@ export interface LineInput {
   readonly period?: Period;
 }
 
+export type AttachmentMimeType = (typeof ATTACHMENT_MIME_TYPES)[number];
+
+/** A supporting document (BG-24), such as a time sheet: a file inside the invoice, a link, or both. */
+export interface Attachment {
+  /** Reference to the document, e.g. its number or name. */
+  readonly id: string;
+  readonly description?: string;
+  readonly file?: {
+    /** File name with extension, e.g. `timeliste.pdf`. */
+    readonly name: string;
+    readonly mimeType: AttachmentMimeType;
+    /** The bytes, or the same as base64 without line breaks. */
+    readonly content: Uint8Array | string;
+  };
+  /** Web address where the buyer can open the document. */
+  readonly url?: string;
+}
+
 interface DocumentBase {
   /** Document number (BT-1). */
   readonly number: string;
   readonly issueDate: IsoDate;
   /** ISO 4217 currency code. Default `NOK`. Amounts are always in minor units (øre, cent). */
   readonly currency?: string;
+  /**
+   * Norwegian kroner per 1 unit of `currency`, e.g. `11.7325` for EUR. Required when the document is in
+   * another currency and has VAT, because VAT must be stated in NOK. At most 6 decimals.
+   * Norges Bank quotes some currencies (SEK, DKK, JPY ...) per 100 units: divide those by 100.
+   */
+  readonly exchangeRate?: number;
   readonly note?: string;
   /** Buyer reference (BT-10). Peppol requires this or `orderReference`. */
   readonly buyerReference?: string;
@@ -130,6 +155,7 @@ interface DocumentBase {
   readonly lines: readonly LineInput[];
   readonly allowances?: readonly DocumentAllowanceChargeInput[];
   readonly charges?: readonly DocumentAllowanceChargeInput[];
+  readonly attachments?: readonly Attachment[];
   readonly prepaidAmount?: Ore;
   readonly roundingAmount?: Ore;
 }

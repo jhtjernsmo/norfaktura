@@ -18,7 +18,7 @@ Peppol libraries leave out:
 
 Zero runtime dependencies. ESM with type declarations. Runs on Node 20+, Bun and Deno.
 
-> **Status: v0.1, published on npm as `norfaktura`.** The API may change before 1.0.
+> **Status: v0.2, published on npm as `norfaktura`.** The API may change before 1.0.
 
 ## Why
 
@@ -126,6 +126,23 @@ as EN 16931 expects. Quantities can have up to 6 decimals.
   **58** (SEPA credit transfer). Source: the
   [UNCL4461 code list in Peppol BIS 3.0](https://docs.peppol.eu/poacc/billing/3.0/codelist/UNCL4461/).
 
+**VAT in NOK.** Bokføringsforskriften § 5-1-1 no. 6 requires VAT in Norwegian kroner on every invoice. When
+`currency` is not NOK and the document has VAT, give `exchangeRate` (kroner per 1 unit, e.g. `11.7325` for EUR).
+The NOK amount is written as a second `TaxTotal`, and `calculateTotals` returns it as `taxTotalNok`. Without the
+rate you get the error `NF-VAT-NOK`. The package does not fetch rates.
+
+**Attachments.** Files inside the invoice, or links:
+
+```ts
+attachments: [
+  { id: "Time sheet", file: { name: "hours.pdf", mimeType: "application/pdf", content: await readFile("hours.pdf") } },
+  { id: "Contract", url: "https://example.com/contract.pdf" },
+]
+```
+
+`content` is a `Uint8Array` (a Node `Buffer` works) or a base64 string. Peppol allows PDF, PNG, JPEG, CSV, XLSX
+and ODS. Your access point may have a size limit.
+
 Also supported: allowances and charges on document and line level, due date, buyer and order reference,
 delivery date and address, invoice and line periods, prepaid amount and rounding. Credit notes take
 positive amounts and an optional `invoiceReference`.
@@ -143,9 +160,10 @@ validate(xml);                          // generated XML (parse-light check)
 
 Rules checked on input: mandatory fields (BR-02 to BR-27), PEPPOL-EN16931-R003/R010/R020/F001,
 allowance and charge rules (BR-31 to BR-44), VAT categories S, Z, E, AE and O (BR-S/Z/E/AE/O),
-BR-CO-25, NO-R-001 and NO-R-002, plus our own `NF-*` checks (KID, account number, IBAN, whole øre).
+BR-CO-25, BR-52, BR-CL-24, NO-R-001 and NO-R-002, plus our own `NF-*` checks (KID, account number, IBAN,
+whole øre, exchange rate, VAT in NOK, attachments).
 The XML check covers well-formedness, BIS identifiers, required elements, empty elements, dates,
-currencies, NO-R-001/002 and the BR-CO sums.
+currencies, VAT in NOK, NO-R-001/002 and the BR-CO sums.
 
 This is **not** a full Schematron validation. The access point's validation is the final word.
 

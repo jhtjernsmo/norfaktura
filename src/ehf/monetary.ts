@@ -1,5 +1,6 @@
 /** Document-level allowances/charges, TaxTotal and LegalMonetaryTotal. */
 import type { DocumentAllowanceChargeInput, Totals } from "../money/totals.js";
+import { DEFAULT_CURRENCY } from "./constants.js";
 import { amount, cac, cbc, type Node, subtotalTaxCategory, taxCategory } from "./common.js";
 
 export function documentAllowanceCharge(isCharge: boolean, ac: DocumentAllowanceChargeInput, currency: string): Node {
@@ -28,6 +29,12 @@ export function taxTotal(totals: Totals, currency: string): Node {
       ]),
     ),
   ]);
+}
+
+/** Second TaxTotal with the VAT in NOK (BT-111), for documents in another currency. */
+export function taxTotalNok(totals: Totals): Node {
+  if (totals.taxTotalNok === undefined) return undefined;
+  return cac("TaxTotal", [amount("TaxAmount", totals.taxTotalNok, DEFAULT_CURRENCY)]);
 }
 
 export function monetaryTotal(totals: Totals, currency: string, hasAllowances: boolean, hasCharges: boolean): Node {

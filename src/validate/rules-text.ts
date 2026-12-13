@@ -13,7 +13,7 @@ function walk(issues: IssueCollector, value: unknown, path: string, depth: numbe
     }
     return;
   }
-  if (depth >= MAX_DEPTH || value === null || typeof value !== "object") return;
+  if (depth >= MAX_DEPTH || value === null || typeof value !== "object" || ArrayBuffer.isView(value)) return;
   if (Array.isArray(value)) {
     value.forEach((item, i) => walk(issues, item, `${path}[${i}]`, depth + 1));
     return;

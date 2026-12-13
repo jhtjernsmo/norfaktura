@@ -2,6 +2,8 @@
 import type { CreditNoteInput, InvoiceInput } from "../ehf/types.js";
 import { calculateTotals } from "../money/totals.js";
 import { NorfakturaError } from "../result.js";
+import { checkAttachments } from "./rules-attachments.js";
+import { checkExchangeRate, checkVatInNok } from "./rules-currency.js";
 import { type AnyDocument, checkDocument, checkPaymentDue } from "./rules-document.js";
 import { checkLinesAndAllowances } from "./rules-lines.js";
 import { checkBuyer, checkSeller } from "./rules-parties.js";
@@ -17,6 +19,7 @@ function checkTotals(issues: IssueCollector, doc: AnyDocument, kind: DocumentKin
   if (issues.hasErrors) return;
   try {
     const totals = calculateTotals(doc);
+    checkVatInNok(issues, doc, totals.taxTotal);
     checkPaymentDue(issues, doc, totals.payableAmount, kind === "creditNote");
   } catch (error) {
     if (!(error instanceof NorfakturaError)) throw error;
@@ -28,6 +31,8 @@ export function validateInput(doc: InvoiceInput | CreditNoteInput, kind: Documen
   const issues = new IssueCollector();
   checkText(issues, doc);
   checkDocument(issues, doc);
+  checkExchangeRate(issues, doc);
+  checkAttachments(issues, doc.attachments);
   checkSeller(issues, doc.seller);
   checkBuyer(issues, doc.buyer);
   checkPayment(issues, doc.payment);
