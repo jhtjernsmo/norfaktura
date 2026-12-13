@@ -111,7 +111,7 @@ async function main(): Promise<number> {
 
   let failed = 0;
   for (const file of files) {
-    const reportFile = readdirSync(reports).find((r) => r.startsWith(file.replace(/\.xml$/, "")) && r.endsWith(".xml"));
+    const reportFile = readdirSync(reports).find((r) => r === file.replace(/\.xml$/, "-report.xml"));
     if (!reportFile) throw new Error(`No report for ${file}`);
     const { accepted, findings } = readReport(join(reports, reportFile));
     const ok = accepted && !findings.some((f) => f.flag === "error");

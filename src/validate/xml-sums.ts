@@ -84,3 +84,43 @@ export function checkCurrencies(issues: IssueCollector, doc: ParsedElement, info
   };
   for (const child of doc.children) visit(child, info.root);
 }
+
+/** BR-53, R005, R054, R055 and the Norwegian duty to state VAT in NOK. */
+export function checkTaxCurrency(issues: IssueCollector, doc: ParsedElement, info: RootInfo): void {
+  const path = `${info.root}/cac:TaxTotal`;
+  const currency = textOf(findFirst(doc, ["cbc:DocumentCurrencyCode"]));
+  const taxCurrency = textOf(findFirst(doc, ["cbc:TaxCurrencyCode"]));
+  const [withSubtotals, plain] = [true, false].map((wanted) =>
+    findAll(doc, ["cac:TaxTotal"]).filter((t) => findAll(t, ["cac:TaxSubtotal"]).length > 0 === wanted),
+  ) as [ParsedElement[], ParsedElement[]];
+  const amountOf = (node: ParsedElement | undefined) => Number(textOf(node && findFirst(node, ["cbc:TaxAmount"])) ?? 0);
+  const vat = amountOf(withSubtotals[0]);
+
+  if (taxCurrency !== undefined && taxCurrency === currency) {
+    issues.fatal("PEPPOL-EN16931-R005", `${info.root}/cbc:TaxCurrencyCode`, "The VAT currency must differ from the document currency.", "MVA-valutaen må være en annen enn dokumentets valuta.");
+  }
+  if (plain.length !== (taxCurrency === undefined ? 0 : 1)) {
+    issues.fatal("PEPPOL-EN16931-R054", path, "A TaxTotal without subtotals must be given once with TaxCurrencyCode, and not without it.", "En TaxTotal uten delsummer skal være med én gang sammen med TaxCurrencyCode, og ikke ellers.");
+  } else if (taxCurrency !== undefined) {
+    if (findFirst(plain[0] as ParsedElement, ["cbc:TaxAmount"])?.attrs.currencyID !== taxCurrency) {
+      issues.fatal("BR-53", path, "The VAT total in the VAT currency is missing.", "Sum MVA i MVA-valutaen mangler.");
+    }
+    if (amountOf(plain[0]) * vat < 0) {
+      issues.fatal("PEPPOL-EN16931-R055", path, "The two VAT totals must have the same sign.", "De to MVA-summene må ha samme fortegn.");
+    }
+  }
+  if (currency !== "NOK" && taxCurrency !== "NOK" && vat !== 0 && hasNorwegianVatNumber(doc)) {
+    issues.fatal(
+      "NF-VAT-NOK",
+      path,
+      "VAT must also be stated in NOK (bokføringsforskriften § 5-1-1 no. 6).",
+      "Merverdiavgift må også oppgis i norske kroner (bokføringsforskriften § 5-1-1 nr. 6).",
+    );
+  }
+}
+
+function hasNorwegianVatNumber(doc: ParsedElement): boolean {
+  return findAll(doc, ["cac:AccountingSupplierParty", "cac:Party", "cac:PartyTaxScheme", "cbc:CompanyID"]).some((id) =>
+    textOf(id)?.startsWith("NO"),
+  );
+}

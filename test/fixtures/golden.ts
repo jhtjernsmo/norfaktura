@@ -32,7 +32,26 @@ const periodInvoice: InvoiceInput = {
   lines: basicInvoice.lines.map((l, i) => ({ ...l, period: { start: "2026-11-01", end: "2026-11-30" }, orderLineReference: String(i + 1) })),
 };
 
+/** VAT in another currency: the official rules must accept the extra NOK total. */
+const eurWithVat: InvoiceInput = { ...basicInvoice, number: "2026-1005", currency: "EUR", exchangeRate: 11.7325 };
+
+const withAttachments: InvoiceInput = {
+  ...basicInvoice,
+  number: "2026-1006",
+  attachments: [
+    { id: "Timeliste", description: "Timer i november", file: { name: "timer.csv", mimeType: "text/csv", content: new TextEncoder().encode("dato;timer\n") } },
+    { id: "Avtale", url: "https://example.com/avtale.pdf" },
+  ],
+};
+
 export const goldenFixtures: GoldenFixture[] = [
+  { name: "eur-with-vat", kind: "invoice", input: eurWithVat },
+  { name: "attachments", kind: "invoice", input: withAttachments },
+  {
+    name: "credit-note-eur-attachment",
+    kind: "creditNote",
+    input: { ...creditNote, currency: "EUR", exchangeRate: 11.7325, attachments: withAttachments.attachments ?? [] },
+  },
   { name: "basic-invoice", kind: "invoice", input: basicInvoice },
   { name: "zero-rated-eur", kind: "invoice", input: zeroRatedInvoice },
   { name: "not-vat-registered", kind: "invoice", input: notVatRegisteredInvoice },

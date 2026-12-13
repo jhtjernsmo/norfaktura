@@ -34,6 +34,16 @@ export const PAYMENT_MEANS = {
 /** Text required by NO-R-002 (foretaksregisterloven § 10-2) for AS, ASA and NUF sellers. */
 export const FORETAKSREGISTERET = "Foretaksregisteret";
 
+/** File types Peppol allows inside an invoice (rule BR-CL-24). */
+export const ATTACHMENT_MIME_TYPES = [
+  "application/pdf",
+  "image/png",
+  "image/jpeg",
+  "text/csv",
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "application/vnd.oasis.opendocument.spreadsheet",
+] as const;
+
 export const DEFAULT_CURRENCY = "NOK";
 export const DEFAULT_COUNTRY = "NO";
 /** UN/ECE Rec 20 "one" (unit). */

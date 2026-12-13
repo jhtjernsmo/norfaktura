@@ -1,6 +1,7 @@
 /** Assembles a complete UBL 2.1 Invoice or CreditNote for Peppol BIS Billing 3.0. */
 import { calculateTotals, type Totals } from "../money/totals.js";
 import { serialize } from "../xml/write.js";
+import { attachmentReference } from "./attachments.js";
 import { address, cac, cbc, type Node } from "./common.js";
 import {
   CREDIT_NOTE_TYPE_CODE,
@@ -11,7 +12,7 @@ import {
   PROFILE_ID,
 } from "./constants.js";
 import { documentLine, period } from "./lines.js";
-import { documentAllowanceCharge, monetaryTotal, taxTotal } from "./monetary.js";
+import { documentAllowanceCharge, monetaryTotal, taxTotal, taxTotalNok } from "./monetary.js";
 import { buyerParty, sellerParty } from "./party.js";
 import { paymentMeans, paymentTerms } from "./payment.js";
 import type { CreditNoteInput, Delivery, DocumentKind, InvoiceInput } from "./types.js";
@@ -42,10 +43,12 @@ function header(kind: DocumentKind, input: InvoiceInput | CreditNoteInput, curre
     cbc(isInvoice ? "InvoiceTypeCode" : "CreditNoteTypeCode", isInvoice ? INVOICE_TYPE_CODE : CREDIT_NOTE_TYPE_CODE),
     cbc("Note", input.note),
     cbc("DocumentCurrencyCode", currency),
+    cbc("TaxCurrencyCode", input.exchangeRate === undefined ? undefined : DEFAULT_CURRENCY),
     cbc("BuyerReference", input.buyerReference),
     period(input.period),
     cac("OrderReference", [cbc("ID", input.orderReference)]),
     isInvoice ? undefined : billingReference(input),
+    ...(input.attachments ?? []).map(attachmentReference),
   ];
 }
 
@@ -62,6 +65,7 @@ function body(kind: DocumentKind, input: InvoiceInput | CreditNoteInput, totals:
     ...allowances.map((a) => documentAllowanceCharge(false, a, currency)),
     ...charges.map((c) => documentAllowanceCharge(true, c, currency)),
     taxTotal(totals, currency),
+    taxTotalNok(totals),
     monetaryTotal(totals, currency, allowances.length > 0, charges.length > 0),
     ...input.lines.map((line, i) => documentLine(kind, line, i, totals.lines[i]?.netAmount ?? 0, currency)),
   ];

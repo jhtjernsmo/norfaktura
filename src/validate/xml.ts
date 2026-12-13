@@ -2,7 +2,7 @@
 import { NorfakturaError } from "../result.js";
 import { parseXml, type ParsedElement } from "../xml/parse.js";
 import { IssueCollector, type ValidationResult } from "./types.js";
-import { checkCurrencies, checkSums } from "./xml-sums.js";
+import { checkCurrencies, checkSums, checkTaxCurrency } from "./xml-sums.js";
 import { checkElements, checkHeader, checkParties, checkRoot } from "./xml-structure.js";
 
 /**
@@ -26,5 +26,6 @@ export function validateXml(xml: string): ValidationResult {
   checkElements(issues, doc, "");
   checkSums(issues, doc, info);
   checkCurrencies(issues, doc, info);
+  checkTaxCurrency(issues, doc, info);
   return issues.result();
 }

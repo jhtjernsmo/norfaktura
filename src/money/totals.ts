@@ -35,6 +35,8 @@ export interface TotalsInput {
   readonly prepaidAmount?: Ore;
   /** Rounding added to the payable amount (BT-114). */
   readonly roundingAmount?: Ore;
+  /** Norwegian kroner per 1 unit of the document currency. Adds `taxTotalNok` to the totals. */
+  readonly exchangeRate?: number;
 }
 
 export interface TaxSubtotal {
@@ -55,6 +57,7 @@ export interface Totals {
   /** BT-109 */ readonly taxExclusiveAmount: Ore;
   readonly taxSubtotals: readonly TaxSubtotal[];
   /** BT-110 */ readonly taxTotal: Ore;
+  /** BT-111: the VAT total in Norwegian øre. Only when `exchangeRate` is given. */ readonly taxTotalNok?: Ore;
   /** BT-112 */ readonly taxInclusiveAmount: Ore;
   /** BT-113 */ readonly prepaidAmount: Ore;
   /** BT-114 */ readonly roundingAmount: Ore;
@@ -151,6 +154,7 @@ export function calculateTotals(input: TotalsInput): Totals {
     taxExclusiveAmount,
     taxSubtotals,
     taxTotal,
+    ...(input.exchangeRate === undefined ? {} : { taxTotalNok: multiply(taxTotal, input.exchangeRate) }),
     taxInclusiveAmount,
     prepaidAmount,
     roundingAmount,
