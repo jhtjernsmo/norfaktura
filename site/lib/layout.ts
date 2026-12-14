@@ -174,7 +174,7 @@ function footer(page: PageDef, ctx: Ctx): string {
   const no = page.lang === "nb";
   return `<footer class="site-footer">
 <div class="footer-inner">
-<p>${no ? `Laget av <a href="${PORTFOLIO_URL}">Jonas Tjernsmo</a>.` : `Made by <a href="${PORTFOLIO_URL}en/">Jonas Tjernsmo</a>.`} ${no ? "MIT-lisens. Kildekode på" : "MIT licence. Source on"} <a href="${REPO_URL}">GitHub</a>. ${no ? `<a href="${PORTFOLIO_URL}personvern/">Personvern</a>` : `<a href="${PORTFOLIO_URL}en/privacy/">Privacy</a>`}. ${
+<p>${no ? `Laget av <a href="${PORTFOLIO_URL}">Jonas Hollund Tjernsmo</a>.` : `Made by <a href="${PORTFOLIO_URL}en/">Jonas Hollund Tjernsmo</a>.`} ${no ? "MIT-lisens. Kildekode på" : "MIT licence. Source on"} <a href="${REPO_URL}">GitHub</a>. ${no ? `<a href="${PORTFOLIO_URL}personvern/">Personvern</a>` : `<a href="${PORTFOLIO_URL}en/privacy/">Privacy</a>`}. ${
     no
       ? "Ikke tilknyttet Skatteetaten, DFØ eller OpenPeppol. Aksesspunktets validering er fasit."
       : "Not affiliated with Skatteetaten, DFØ or OpenPeppol. Your access point's validation has the final word."
